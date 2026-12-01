@@ -147,7 +147,9 @@ function parseNum(str){
 function n(id){ return parseNum($(id).value); }
 // Tampilkan angka dengan koma desimal
 function show(v){ return String(v).replace('.', ','); }
-function rp(x, d){ return 'Rp' + Number(x || 0).toLocaleString('id-ID', { maximumFractionDigits: d || 0 }); }
+// Semua nilai rupiah tampil 2 desimal
+function rp(x){ return 'Rp' + Number(x || 0).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+function dec2(x){ return Number(x || 0).toLocaleString('id-ID', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
 function fmt(x, d){ return Number(x || 0).toLocaleString('id-ID', { maximumFractionDigits: d === undefined ? 2 : d }); }
 
 function calculate(){
@@ -159,7 +161,7 @@ function calculate(){
   var unit     = price / isi;
   var perSheet = sheets ? unit / sheets : 0;
 
-  $('o_weight').textContent     = fmt(weight, 2) + ' gr';
+  $('o_weight').textContent     = dec2(weight) + ' gr';
   $('o_kgExc').textContent      = weight ? rp(kgExc, 2) : '-';
   $('l_pricePph').textContent   = 'Harga / Pack + PPN ' + fmt(pph * 100, 2) + '%';
   $('o_priceExc').textContent   = rp(price + price * pph);   // harga + (harga x PPN), contoh: 2015 + (2015 x 11%)
